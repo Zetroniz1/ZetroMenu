@@ -5,7 +5,6 @@
 #include "utility.h"
 #include "state.hpp"
 #include "logger.h"
-
 static std::string strToLower(std::string str) {
     std::string new_str = "";
     for (auto i : str) {
@@ -13,7 +12,6 @@ static std::string strToLower(std::string str) {
     }
     return new_str;
 }
-
 namespace GameTab {
     enum Groups {
         General,
@@ -94,20 +92,20 @@ namespace GameTab {
         ImGui::BeginChild("###Game", ImVec2(500 * State.dpiScale, 0), true, ImGuiWindowFlags_NoBackground);
         if (openGeneral) {
             ImGui::Dummy(ImVec2(2, 2) * State.dpiScale);
-            if (SteppedSliderFloat("Player Speed Multiplier", &State.PlayerSpeed, 0.f, 10.f, 0.05f, "%.2fx", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput)) {
+            if (SteppedSliderFloat("Player Speed Multiplier", &State.PlayerSpeed, -99.f, 99.f, 0.05f, "%.2fx", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput)) {
                 State.PrevPlayerSpeed = State.PlayerSpeed;
             }
-            if (SteppedSliderFloat("Kill Distance", &State.KillDistance, 0.f, 20.f, 0.1f, "%.1f m", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput)) {
+            if (SteppedSliderFloat("Kill Distance", &State.KillDistance, 0.f, 99.f, 0.1f, "%.1f m", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput)) {
                 State.PrevKillDistance = State.KillDistance;
             }
-            /*if (GameOptions().GetGameMode() == GameModes__Enum::Normal) {
+            if (GameOptions().GetGameMode() == GameModes__Enum::Normal) {
                 if (CustomListBoxInt("Task Bar Updates", &State.TaskBarUpdates, TASKBARUPDATES, 225 * State.dpiScale))
                     State.PrevTaskBarUpdates = State.TaskBarUpdates;
-            }*/
-            /*if (ToggleButton("No Ability Cooldown", &State.NoAbilityCD)) {
+            }
+            if (ToggleButton("No Ability Cooldown", &State.NoAbilityCD)) {
                 State.Save();
             }
-            ImGui::SameLine();*/
+            ImGui::SameLine();
             if (ToggleButton("Multiply Speed", &State.MultiplySpeed)) {
                 State.Save();
             }
@@ -183,7 +181,7 @@ namespace GameTab {
             }
 
 
-            if (IsInGame() && (IsHost() || !State.SafeMode) && AnimatedButton("Kill Everyone")) {
+            if (AnimatedButton("Kill Everyone (Client-Sided on Non-Host)")) {
                 for (auto player : GetAllPlayerControl()) {
                     if (IsInGame() && (IsHost() || !State.SafeMode)) {
                         if (IsInGame())
@@ -468,6 +466,13 @@ namespace GameTab {
                 if (State.RizzUpEveryone) State.RizzUpEveryone = false;
                 State.Save();
             }
+
+            // Ползунок выбора задержки от 0.5 до 60 секунд
+            if (ImGui::SliderFloat("Delay (sec)", &State.ChatSpamDelay, 0.5f, 60.0f, "%.1f s"))
+            {
+                State.Save();
+            }
+
             if (((IsHost() && IsInGame()) || !State.SafeMode) && State.ChatSpamMode) ImGui::SameLine();
             if ((IsHost() || !State.SafeMode) && State.ChatSpamMode && ToggleButton("Spam by Everyone", &State.ChatSpamEveryone))
             {
@@ -929,31 +934,31 @@ namespace GameTab {
 
             if (State.CrashSpamReport) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("When the game starts, the lobby is destroyed"));
 
-            /*if (!IsInGame() && !IsInLobby()) {
+            if (!IsInGame() && !IsInLobby()) {
                 if (ToggleButton("Overflow", &State.Overflow)) {
                     State.Save();
                 }
 
                 if (State.Overflow) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("Players who joined a lobby before you are disconnected after 30 seconds"));
-            }*/
+            }
 
-            if (State.AprilFoolsMode) {
+            if (true) {
                 ImGui::TextColored(ImVec4(0.79f, 0.03f, 1.f, 1.f), State.DiddyPartyMode ? "Diddy Party Mode" : (IsChatCensored() || IsStreamerMode() ? "F***son Mode" : "Fuckson Mode"));
                 if (ToggleButton("Mog Everyone [Sigma]", &State.BrainrotEveryone)) {
                     if (State.ChatSpam) State.ChatSpam = false;
                     if (State.RizzUpEveryone) State.RizzUpEveryone = false;
                     State.Save();
                 }
-                if (/*State.DiddyPartyMode && */ToggleButton("Rizz Up Everyone [Skibidi]", &State.RizzUpEveryone)) {
+                if (ToggleButton("Rizz Up Everyone [Skibidi]", &State.RizzUpEveryone)) {
                     if (State.ChatSpam) State.ChatSpam = false;
                     if (State.BrainrotEveryone) State.BrainrotEveryone = false;
                     State.Save();
                 }
             }
-            if (IsHost()) {
+            if (true /* IsHost() */) {
                 ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
-                if (((IsInGame() && Object_1_IsNotNull((Object_1*)*Game::pShipStatus)) || (IsInLobby() && Object_1_IsNotNull((Object_1*)*Game::pLobbyBehaviour)))
-                    && AnimatedButton(IsInLobby() ? "Remove Lobby" : "Remove Map")) {
+                if (/* ((IsInGame() && Object_1_IsNotNull((Object_1*)*Game::pShipStatus)) || (IsInLobby() && Object_1_IsNotNull((Object_1*)*Game::pLobbyBehaviour))) && */
+                    AnimatedButton(IsInLobby() ? "Remove Lobby (Client-Sided on Non-Host)" : "Remove Map (Client-Sided on Non-Host)")) {
                     State.taskRpcQueue.push(new DestroyMap());
                 }
                 ImGui::Dummy(ImVec2(7, 7) * State.dpiScale);
@@ -962,6 +967,9 @@ namespace GameTab {
                 }
                 if (ToggleButton("Kick Everyone", &State.KickEveryone)) {
                     State.Save();
+                }
+                if (ImGui::Button("Clean Memory (GC)")) {
+                    CleanMemory();
                 }
                 SteppedSliderFloat("Kick/Ban Delay", &State.AutoPunishDelay, 0.f, 10.f, 0.1f, "%.1f", ImGuiSliderFlags_NoInput);
                 ImGui::Dummy(ImVec2(7, 7) * State.dpiScale);

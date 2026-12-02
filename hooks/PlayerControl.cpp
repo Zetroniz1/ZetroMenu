@@ -307,12 +307,12 @@ void dPlayerControl_FixedUpdate(PlayerControl* __this, MethodInfo* method) {
                     }
                 }
 
-                std::string sickoVersionText = "<#fb0>" + State.SickoVersion + "</color>";
+                std::string sickoVersionText = "<#fff>" + State.SickoVersion + "</color>";
                 if (State.SickoVersion.find("pr") != std::string::npos || State.SickoVersion.find("rc") != std::string::npos) {
-                    sickoVersionText = "<#a700ff>" + State.SickoVersion + "</color>";
+                    sickoVersionText = "<#fff>" + State.SickoVersion + "</color>";
                 }
                 std::string localPlayerMod = State.modUsers.find((*Game::pLocalPlayer)->fields.PlayerId) == State.modUsers.end() ?
-                    "<#ff006c>SickoMenu</color> " + sickoVersionText :
+                    "<#fff>ZetroMenu</color> " + sickoVersionText :
                     State.modUsers.at((*Game::pLocalPlayer)->fields.PlayerId)[0];
                 /*if (State.ModDetection) {
                     switch (State.BroadcastedMod) {
@@ -333,7 +333,7 @@ void dPlayerControl_FixedUpdate(PlayerControl* __this, MethodInfo* method) {
                     }
                 }
                 if (__this == *Game::pLocalPlayer && userMod.empty() && State.ModDetection)
-                    userMod = "<#ff006c>SickoMenu</color> " + sickoVersionText;
+                    userMod = "<#fff>ZetroMenu</color> " + sickoVersionText;
 
                 std::string modUsage = !userMod.empty() ?
                     std::format(" {}[{} User]</color>", getHexCodeFromImVec4(State.ModUsageColor),
@@ -352,10 +352,10 @@ void dPlayerControl_FixedUpdate(PlayerControl* __this, MethodInfo* method) {
                 std::string friendCol = getHexCodeFromImVec4(State.FriendCodeColor);
 
                 /*if (isNameLocked && isBlacklisted) {
-                    listed = nameCheckerCol + "[!]</color> + " + playerIdCol + "[-]</color> ";
+                    listed = nameCheckerCol + "[!]</color> + " + playerIdCol + "[-dolbaeb]</color> ";
                 }
                 else if (isNameLocked && isWhitelisted) {
-                    listed = nameCheckerCol + "[!]</color> + " + levelCol + "[+]</color> ";
+                    listed = nameCheckerCol + "[!]</color> + " + levelCol + "[+rep]</color> ";
                 }
                 else if (isBlacklisted) {
                     listed = playerIdCol + "[-]</color> ";

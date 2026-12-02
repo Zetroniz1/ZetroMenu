@@ -1488,7 +1488,7 @@ namespace PlayersTab {
                         }
                     }
 
-                    if (!State.SafeMode && IsInLobby() && AnimatedButton(selectedPlayers.size() == 1 ? "Allow Player to NoClip" : "Allow Players to NoClip")) {
+                    if (IsInLobby() && AnimatedButton(selectedPlayers.size() == 1 ? "Allow Player to NoClip (+25)" : "Allow Players to NoClip")) {
                         for (auto p : selectedPlayers) {
                             if (p.has_value() && p.validate().is_LocalPlayer()) State.NoClip = true;
                             else State.lobbyRpcQueue.push(new RpcMurderLoop(*Game::pLocalPlayer, p.validate().get_PlayerControl(), 1, true));
@@ -1766,9 +1766,9 @@ namespace PlayersTab {
                                 State.lobbyRpcQueue.push(new RpcSnapTo(GetTrueAdjustedPosition(selectedPlayer.get_PlayerControl())));
                         }
                     }
-                    if (!selectedPlayer.is_LocalPlayer() && !State.SafeMode) {
+                    if (true /*!selectedPlayer.is_LocalPlayer() && !State.SafeMode */) {
                         ImGui::SameLine();
-                        if (AnimatedButton("Teleport To You")) {
+                        if (AnimatedButton("Teleport To You (+25)")) {
                             for (auto p : selectedPlayers) {
                                 if (IsInGame())
                                     State.rpcQueue.push(new RpcForceSnapTo(p.validate().get_PlayerControl(), GetTrueAdjustedPosition(*Game::pLocalPlayer)));
@@ -1940,9 +1940,9 @@ namespace PlayersTab {
                             if (IsInLobby()) State.lobbyRpcQueue.push(new RpcForceDetectAum(selectedPlayer, !State.SafeMode));
                         }
                         ImGui::SameLine();*/
-                        if (!State.SafeMode) {
+                        if (true /*!State.SafeMode*/) {
                             static std::string scMessage = "";
-                            if (AnimatedButton("Force SickoChat")) {
+                            if (AnimatedButton("Force SickoChat (Client-Sided)")) {
                                 if (IsInGame()) State.rpcQueue.push(new RpcForceSickoChat(selectedPlayer, scMessage, !State.SafeMode));
                                 if (IsInLobby()) State.lobbyRpcQueue.push(new RpcForceSickoChat(selectedPlayer, scMessage, !State.SafeMode));
                             }
@@ -2106,10 +2106,10 @@ namespace PlayersTab {
                             }
                         }
 
-                        if (!State.SafeMode && (IsInGame() || IsInLobby())) {
+                        if ((IsInGame() || IsInLobby())) {
                             static int level = 0;
                             ImGui::InputInt("Level", &level);
-                            if (AnimatedButton("Force Level")) {
+                            if (AnimatedButton("Force Level (+25)")) {
                                 if (IsInGame())
                                     State.rpcQueue.push(new RpcSetLevel(selectedPlayer.get_PlayerControl(), level));
                                 else if (IsInLobby())

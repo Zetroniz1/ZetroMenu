@@ -13,9 +13,7 @@
 #include "tabs/self_tab.h"
 #include "tabs/settings_tab.h"
 #include "tabs/tasks_tab.h"
-#ifdef _DEBUG
 #include "tabs/debug_tab.h"
-#endif
 #include "state.hpp"
 #include "gui-helpers.hpp"
 
@@ -32,9 +30,7 @@ namespace Menu {
 	static bool openSabotage = false;
 	static bool openDoors = false;
 	static bool openHost = false;
-#ifdef _DEBUG
 	static bool openDebug = false;
-#endif
 	// static std::string searchQuery = (std::string)"";
 
 	struct SearchEntry {
@@ -50,7 +46,7 @@ namespace Menu {
 			{"Config", "General"}, {"Auto-Exit Due To Low FPS", "General"}, {"Minimum FPS", "General"}, 
 			{"Set As Account Name", "General"}, {"Set Name", "General"}, {"Automatically Set Name", "General"}, 
 			{"Custom Code", "General"}, {"Replace Streamer Mode Lobby Code", "General"}, {"RGB Lobby Code", "General"},  
-			{"Unlock Cosmetics", "General"}, {"Unlock All Achievements", "General"}, {"Allow other mod users to see you're using SickoMenu", "General"}, 
+			{"Unlock Cosmetics", "General"}, {"Unlock All Achievements", "General"}, {"Allow other mod users to see you're using ZetroMenu", "General"}, 
 			{"Spoof Guest Account (Quick Chat ONLY)", "Spoofing"}, {"Use Custom Friend Code (For New/Guest Account ONLY)", "Spoofing"}, {"Spoof Level", "Spoofing"},
 			{"Spoof Platform", "Spoofing"}, {"Spoof PSN Platform ID", "Spoofing"},
 			{"Spoof Platform Name", "Spoofing"}, {"Custom Server Settings", "Spoofing"}, {"Force DTLS", "Spoofing"},
@@ -91,7 +87,7 @@ namespace Menu {
 			{"Attempt to Ban Everyone", "General"}, {"Kill All Crewmates", "General"},
 			{"Kill All Impostors", "General"}, {"Kick Everyone From Vents", "General"},
 			{"End Meeting", "General"},
-			{"Chat Message", "Chat"}, {"Send", "Chat"}, {"Send SickoChat", "Chat"}, {"Spam", "Chat"},
+			{"Chat Message", "Chat"}, {"Send", "Chat"}, {"Send ZetroChat", "Chat"}, {"Spam", "Chat"},
 			{"Chat Presets", "Chat"}, {"Ignore Whitelisted Players [Ban/Kick]", "Utils"},
 			{"Attempt to Crash Lobby", "Utils"}, {"Make Players Spawn at Random Vents", "Utils"},
 			{"Enable Anticheat (SMAC)", "Anticheat"},
@@ -111,7 +107,7 @@ namespace Menu {
 			{"Zoom", "Visuals"},
 			{"Scroll to Zoom / Shift + Scroll to Change Freecam Speed", "Visuals"}, {"Smooth Zoom", "Visuals"}, {"Show Shadows While Zoomed", "Visuals"},
 			{"Always show Chat Button", "Visuals"}, {"Allow Ctrl+(C/V) in Chat", "Visuals"},
-			{"Read Messages by Ghosts", "Visuals"}, {"Read and Send SickoChat", "Visuals"},
+			{"Read Messages by Ghosts", "Visuals"}, {"Read and Send ZetroChat", "Visuals"},
 			{"Move Match Info Guide HUD Button", "Visuals"}, {"Custom Name", "Visuals"},
 			{"Custom Name for Everyone", "Visuals"}, {"Reveal Roles", "Visuals"},
 			{"Localize Role Names", "Visuals"}, {"Abbreviate Role Names", "Visuals"},
@@ -229,7 +225,6 @@ namespace Menu {
 			{"Game Options", "Settings"},
 			{"Roles", "Moderation"}, {"Ranks", "Moderation"},
 		}},
-#ifdef _DEBUG
 		{"Debug", {
 			{"Enable Occlusion Culling", ""}, {"Force Load Settings", ""}, {"Force Save Settings", ""}, {"Clear RPC Queues", ""},
 			{"Log Unity Debug Messages", ""}, {"Log Hook Debug Messages", ""},
@@ -237,7 +232,6 @@ namespace Menu {
 			{"Replay", ""}, {"Colors", ""}, {"Profiler", ""},
 			{"Experiments", ""}, {"Enable Anticheat (SMAC)", ""}, {"Point System (Only for Hosting)", ""}
 		}},
-#endif
 		// Add more settings here as needed
 	};
 
@@ -254,9 +248,7 @@ namespace Menu {
 		openSabotage = openTab == Tabs::Sabotage;
 		openDoors = openTab == Tabs::Doors;
 		openHost = openTab == Tabs::Host;
-#ifdef _DEBUG
-		openDebug = openTab == Tabs::Debug;
-#endif
+	    openDebug = openTab == Tabs::Debug;
 	}
 
 	void Init() {
@@ -292,9 +284,7 @@ namespace Menu {
 		if (name == "Sabotage") return Tabs::Sabotage;
 		if (name == "Doors") return Tabs::Doors;
 		if (name == "Host") return Tabs::Host;
-#ifdef _DEBUG
 		if (name == "Debug") return Tabs::Debug;
-#endif
 		return Tabs::About;
 	}
 
@@ -314,9 +304,7 @@ namespace Menu {
 
 		if (IsHost() && tab == Tabs::Host) return true;
 
-#ifdef _DEBUG
 		if (tab == Tabs::Debug) return true;
-#endif
 
 		return false;
 	}
@@ -340,9 +328,7 @@ namespace Menu {
 
 		for (const auto& category : categories) {
 			for (const auto& entry : category.second) {
-#ifdef _DEBUG
 				if (category.first == "Debug" && !State.showDebugTab) continue;
-#endif
 				if (ToLower(entry.Name).find(lowerQuery) != std::string::npos) {
 					searchResults.push_back({ category.first, entry.SubGroup });
 					break;
@@ -370,8 +356,8 @@ namespace Menu {
 		try {
 			if (!init)
 				Menu::Init();
-			std::string modText = std::format("SickoMenu {}", State.SickoVersion);
-			ImGui::Begin("SickoMenu", &State.ShowMenu, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoScrollWithMouse);
+			std::string modText = std::format("ZetroMenu {}", State.SickoVersion);
+			ImGui::Begin("ZetroMenu", &State.ShowMenu, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoScrollWithMouse);
 			static ImVec4 titleCol = State.MenuThemeColor;
 			if (State.RgbMenuTheme)
 				titleCol = State.RgbColor;
@@ -388,7 +374,7 @@ namespace Menu {
 			ImGui::SameLine(ImGui::GetWindowWidth() - 19 * State.dpiScale);
 			if (ImGui::Button("-")) State.ShowMenu = false; //minimize button
 			//ImGui::BeginTabBar("AmongUs#TopBar", ImGuiTabBarFlags_NoTabListScrollingButtons);
-			ImGui::BeginChild("###SickoMenu", ImVec2(90 * State.dpiScale, 0), true, ImGuiWindowFlags_NoBackground);
+			ImGui::BeginChild("###ZetroMenu", ImVec2(90 * State.dpiScale, 0), true, ImGuiWindowFlags_NoBackground);
 			// Search field
 			ImGui::SetNextItemWidth(70 * State.dpiScale); // Adjust the width of the input box
 			if (InputStringWithHint("##Search", "Search...", &State.searchQuery)/* && State.AprilFoolsMode*/) {
@@ -441,11 +427,9 @@ namespace Menu {
 			if (IsHost() && ImGui::Selectable("Host", openHost)) {
 				CloseAllOtherTabs(Tabs::Host);
 			}
-#ifdef _DEBUG
 			if (State.showDebugTab && ImGui::Selectable("Debug", openDebug)) {
 				CloseAllOtherTabs(Tabs::Debug);
 			}
-#endif
 			RenderSearchResults();
 
 			ImVec4 PanicCol = ImVec4(1.f, 0.f, 0.f, 1.f);
@@ -546,7 +530,6 @@ namespace Menu {
 					GameTab::Render();
 				}
 			}
-#ifdef _DEBUG
 			if (openDebug) {
 				if (State.showDebugTab) DebugTab::Render();
 				else {
@@ -554,7 +537,6 @@ namespace Menu {
 					GameTab::Render();
 				}
 			}
-#endif
 
 			ImGui::End();
 		}

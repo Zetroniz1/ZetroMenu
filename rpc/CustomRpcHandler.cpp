@@ -81,13 +81,13 @@ void HandleRpc(PlayerControl* player, uint8_t callId, MessageReader* reader) {
 	{
 		std::string version = SafelyReadString(reader);
 
-		std::string formattedVersion = "<#fb0>" + version + "</color>";
+		std::string formattedVersion = "<#fff>" + version + "</color>";
 		if (version.find("pr") != std::string::npos || version.find("rc") != std::string::npos) {
-			formattedVersion = "<#a700ff>" + version + "</color>";
+			formattedVersion = "<#fff>" + version + "</color>";
 		}
 
 		if (State.modUsers.find(playerId) == State.modUsers.end() && MessageReader_get_BytesRemaining(reader, NULL) == 0) {
-			State.modUsers.insert({ playerId, { "<#ff006c>SickoMenu</color>", formattedVersion } });
+			State.modUsers.insert({ playerId, { "<#fff>ZetroMenu</color>", formattedVersion } });
 			STREAM_DEBUG("RPC Received for another SickoMenu user from " << ToString((Game::PlayerId)playerId));
 			if (State.SMAC_CheckSicko) SMAC_OnCheatDetected(player, "SickoMenu User");
 		}

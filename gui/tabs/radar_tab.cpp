@@ -40,12 +40,12 @@ namespace RadarTab {
 		if (ToggleButton("Draw Player Icons", &State.RadarDrawIcons)) {
 			State.Save();
 		}
-		/*if (State.RadarDrawIcons && State.RevealRoles) {
+		if (State.RadarDrawIcons && State.RevealRoles) {
 			ImGui::SameLine();
 			if (ToggleButton("Show Role Color on Visor", &State.RadarVisorRoleColor)) {
 				State.Save();
 			}
-		}*/
+		}
 
 		if (ToggleButton("Lock Radar Position", &State.LockRadar)) {
 			State.Save();

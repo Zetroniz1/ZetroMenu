@@ -741,7 +741,7 @@ void dChatBubble_SetName(ChatBubble* __this, String* playerName, bool isDead, bo
 						playerName = convert_to_string(dot + " " + convert_from_string(playerName));
 				}
 				if (State.IsProcessingSickoChat) {
-					std::string prefix = "<size=90%><#fb0>[<#ff006c>SickoChat</color>]</color> ";
+					std::string prefix = "<size=90%><#fff>[<#fff>ZetroChat</color>]</color> ";
 					playerName = convert_to_string(prefix + convert_from_string(playerName) + "</size>");
 				}
 			}
@@ -767,7 +767,7 @@ void dChatController_Update(ChatController* __this, MethodInfo* method) {
 
 	if (__this->fields.state != ChatControllerState__Enum::Closed) {
 		if (State.PanicMode) freeChatField->fields.textArea->fields.characterLimit = 100;
-		else freeChatField->fields.textArea->fields.characterLimit = State.SafeMode ? (State.ExtendChatLimit ? 120 : 100) : 2147483647;
+		else freeChatField->fields.textArea->fields.characterLimit = State.SafeMode ? (State.ExtendChatLimit ? 99999 : 120) : 2147483647;
 
 		freeChatField->fields.textArea->fields.allowAllCharacters = !State.PanicMode;
 		freeChatField->fields.textArea->fields.AllowEmail = !State.PanicMode;
@@ -925,7 +925,8 @@ void dChatController_Update(ChatController* __this, MethodInfo* method) {
 	if (!(IsHost() || !State.SafeMode)) State.ChatSpamMode = 0;
 
 	if (IsChatValid(State.chatMessage)) {
-		if (!State.PanicMode && State.SafeMode && State.ChatSpam && (State.ChatSpamMode == 0 || State.ChatSpamMode == 2) && (IsInGame() || IsInLobby()) && __this->fields.timeSinceLastMessage >= 3.5f) {
+		// Заменили 3.5f на State.ChatSpamDelay
+		if (!State.PanicMode && State.SafeMode && State.ChatSpam && (State.ChatSpamMode == 0 || State.ChatSpamMode == 2) && (IsInGame() || IsInLobby()) && __this->fields.timeSinceLastMessage >= State.ChatSpamDelay) {
 			PlayerControl_RpcSendChat(*Game::pLocalPlayer, convert_to_string(State.chatMessage), NULL);
 			//remove rpc queue stuff cuz of delay and anticheat kick
 			State.MessageSent = true;
@@ -994,7 +995,7 @@ void dTextBoxTMP_SetText(TextBoxTMP* __this, String* input, String* inputCompo, 
 		if (!State.SafeMode)
 			__this->fields.characterLimit = 2147483647;
 		else
-			__this->fields.characterLimit = State.ExtendChatLimit ? 120 : 100;
+			__this->fields.characterLimit = State.ExtendChatLimit ? 99999 : 120;
 	}
 	else __this->fields.characterLimit = 100;
 	//inputCompo = convert_to_string(RemoveHtmlTags(convert_from_string(inputCompo))); // Fix #fff/color bug in text input field
@@ -1187,7 +1188,7 @@ void dChatBubble_SetText(ChatBubble* __this, String* chatText, MethodInfo* metho
 void dChatController_SendFreeChat(ChatController* __this, MethodInfo* method) {
 	if (State.ShowHookLogs) Log.HookDebug("Hook dChatController_SendFreeChat executed", false);
 	auto chatText = convert_from_string(__this->fields.freeChatField->fields.textArea->fields.text);
-	if (convert_to_string(UncensorLink(chatText, ".­"))->fields.m_stringLength > 120) chatText = UncensorLink(chatText);
+	if (convert_to_string(UncensorLink(chatText, ".­"))->fields.m_stringLength > 9999) chatText = UncensorLink(chatText);
 	else chatText = UncensorLink(chatText, ".­");
 	if (chatText == "") return;
 	std::string chatTextLower = strToLower(chatText);
@@ -1292,22 +1293,13 @@ void dChatController_SendFreeChat(ChatController* __this, MethodInfo* method) {
 		}
 
 		if (State.activeWhisper && State.playerToWhisper.has_value()) {
-			MessageWriter* writer = InnerNetClient_StartRpcImmediately((InnerNetClient*)(*Game::pAmongUsClient),
-				playerToChatAs->fields._.NetId, uint8_t(RpcCalls__Enum::SendChat), SendOption__Enum::Reliable,
-				State.playerToWhisper.get_PlayerControl().value_or(nullptr)->fields._.OwnerId, NULL);
-			std::string whisperMsg = std::format("{} whispers to you:\n{}",
-				RemoveHtmlTags(convert_from_string(NetworkedPlayerInfo_get_PlayerName(GetPlayerData(*Game::pLocalPlayer), NULL))),
-				chatText);
-			if (whisperMsg.length() <= 100 || !State.SafeMode)
-				MessageWriter_WriteString(writer, convert_to_string(whisperMsg), NULL);
-			else MessageWriter_WriteString(writer, convert_to_string(chatText), NULL);
-			InnerNetClient_FinishRpcImmediately((InnerNetClient*)(*Game::pAmongUsClient), writer, NULL);
-
-			std::string whisperMsgSelf = std::format("You whisper to {}:\n{}",
-				RemoveHtmlTags(convert_from_string(NetworkedPlayerInfo_get_PlayerName(State.playerToWhisper.get_PlayerData().value_or(nullptr), NULL))),
-				chatText);
-			dChatController_AddChat(Game::HudManager.GetInstance()->fields.Chat, playerToChatAs, convert_to_string(whisperMsgSelf), false, NULL);
-		}
+	MessageWriter* writer = InnerNetClient_StartRpcImmediately((InnerNetClient*)(*Game::pAmongUsClient),
+		playerToChatAs->fields._.NetId, uint8_t(RpcCalls__Enum::SendChat), SendOption__Enum::Reliable,
+		State.playerToWhisper.get_PlayerControl().value_or(nullptr)->fields._.OwnerId, NULL);
+	
+	MessageWriter_WriteString(writer, convert_to_string(chatText), NULL);
+	InnerNetClient_FinishRpcImmediately((InnerNetClient*)(*Game::pAmongUsClient), writer, NULL);
+}
 		else if (!State.SafeMode && State.activeChatSpoof && State.playerToChatAs.has_value()) {
 			auto writer = InnerNetClient_StartRpcImmediately((InnerNetClient*)(*Game::pAmongUsClient), GetPlayerControlById(State.playerToChatAs.get_PlayerId())->fields._.NetId,
 				uint8_t(RpcCalls__Enum::SendChat), SendOption__Enum::Reliable, -1, NULL);

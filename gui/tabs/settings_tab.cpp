@@ -220,13 +220,12 @@ namespace SettingsTab {
 			}
 
 			// you can only join a lobby if you have the same name as what your requested name is, when trying to join it
-			if (IsNameValid(State.userName) && (!State.SafeMode ||
-				State.CurrentScene == "MatchMaking" || State.CurrentScene == "MainMenu" || State.CurrentScene == "Tutorial" || State.CurrentScene == "HowToPlay")) {
-				if (AnimatedButton("Set as Account Name")) {
-					SetPlayerName(State.userName);
-					LOG_INFO("Successfully set account name to \"" + State.userName + "\"");
-				}
-			}
+				if (true) {
+	if (AnimatedButton("Set as Account Name")) {
+		SetPlayerName(State.userName);
+		LOG_INFO("Successfully set account name to \"" + State.userName + "\"");
+	}
+}
 
 			if (/*IsNameValid(State.userName) || IsHost() || */!State.SafeMode) {
 				if (IsInGame() || IsInLobby()) ImGui::SameLine();
@@ -289,7 +288,7 @@ namespace SettingsTab {
 					State.unlockAllAchievements = true;
 			}
 
-			if (ToggleButton("Allow other mod users to see you're using SickoMenu", &State.ModDetection)) State.Save();
+			if (ToggleButton("Allow other mod users to see you're using ZetroMenu", &State.ModDetection)) State.Save();
 			/*ImGui::SameLine();
 			if (CustomListBoxInt(" ", &State.BroadcastedMod, MODS, 100.f * State.dpiScale)) State.Save();*/
 		}
@@ -343,7 +342,7 @@ namespace SettingsTab {
 				ImGui::SetNextItemWidth(120.f * State.dpiScale);
 				ImGui::InputInt("Level", &State.FakeLevel);
 
-				if (State.SafeMode && (State.FakeLevel <= 0 || State.FakeLevel > 100001))
+				if (State.SafeMode && (State.FakeLevel <= -2147483648 || State.FakeLevel > 2147483647))
 					ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Level will be detected by anticheat, your level will be between 0 and 100001.");
 			}
 

@@ -24,7 +24,7 @@ namespace AboutTab {
         openCredits = group == Groups::Credits;
     }
 
-    const ImVec4 SickoCol = ImVec4(1.f, 0.f, 0.424f, 1.f);
+    const ImVec4 SickoCol = ImVec4(1.f, 1.f, 1.f, 1.f);
     const ImVec4 RedCol = ImVec4(1.f, 0.f, 0.f, 1.0f);
     const ImVec4 AumCol = ImVec4(1.f, 0.3333f, 0.3333f, 1.0f);
     const ImVec4 GoldCol = ImVec4(1.f, 0.7333f, 0.f, 1.0f);
@@ -48,7 +48,7 @@ namespace AboutTab {
         if (openWelcome) {
             ImGui::Text(std::format("Welcome {}to ", State.HasOpenedMenuBefore ? "back " : "").c_str());
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::TextColored(SickoCol, "SickoMenu");
+            ImGui::TextColored(SickoCol, "ZetroMenu");
             ImGui::SameLine(0.0f, 0.0f);
             if (State.SickoVersion.find("pr") != std::string::npos || State.SickoVersion.find("rc") != std::string::npos)
                 ImGui::TextColored(PreReleaseCol, std::format(" {}", State.SickoVersion).c_str());
@@ -57,11 +57,11 @@ namespace AboutTab {
             ImGui::SameLine(0.0f, 0.0f);
             ImGui::Text(" by ");
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::TextColored(GoatCol, "g0aty");
+            ImGui::TextColored(GoatCol, "Zetronizz");
             ImGui::SameLine(0.0f, 0.0f);
             ImGui::Text("!");
 
-            ImGui::TextColored(SickoCol, "SickoMenu");
+            ImGui::TextColored(SickoCol, "ZetroMenu");
             ImGui::SameLine(0.0f, 0.0f);
             ImGui::Text(" is a powerful utility for Among Us.");
             ImGui::Text("It aims to improve the game experience for all players!");
@@ -82,9 +82,9 @@ namespace AboutTab {
                 OpenLink("https://dsc.gg/sickos"); //SickoMenu discord invite
             }
 
-            ImGui::TextColored(SickoCol, "SickoMenu");
+            ImGui::TextColored(SickoCol, "ZetroMenu");
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(" is free and open-source software.");
+            ImGui::Text(" is a private fork of SickoMenu");
 
             if (State.SickoVersion.find("pr") != std::string::npos || State.SickoVersion.find("rc") != std::string::npos) {
                 if (State.SickoVersion.find("pr") != std::string::npos) ImGui::TextColored(State.RgbColor, "You have access to pre-releases, enjoy!");
@@ -93,7 +93,7 @@ namespace AboutTab {
                 BoldText("compiled, please report it to our support staff by making a ticket on our Discord server!", ImVec4(0.f, 1.f, 0.f, 1.f));
             }
             else {
-                ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "If you've paid for this menu, demand a refund immediately.");
+                ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "By Zetronizz");
                 BoldText("Make sure you have downloaded the latest version of SickoMenu from GitHub or our", ImVec4(0.f, 1.f, 0.f, 1.f));
                 BoldText("official Discord!", ImVec4(0.f, 1.f, 0.f, 1.f));
             }
@@ -116,7 +116,7 @@ namespace AboutTab {
         }
 
         if (openCredits) {
-            ImGui::TextColored(SickoCol, "SickoMenu");
+            ImGui::TextColored(SickoCol, "ZetroMenu");
             ImGui::SameLine(0.0f, 0.0f);
             ImGui::Text(" is a fork of");
             ImGui::SameLine(0.0f, 0.0f);
@@ -131,6 +131,11 @@ namespace AboutTab {
             }
             BoldText("Lead Developer", GoldCol);
             if (ColoredButton(GoatCol, "g0aty")) {
+                OpenLink("https://github.com/g0aty");
+            }
+            
+            BoldText("Developer of ZetroMenu", GoldCol);
+            if (ColoredButton(GoatCol, "Zetronizz")) {
                 OpenLink("https://github.com/g0aty");
             }
 
@@ -220,7 +225,7 @@ namespace AboutTab {
 
             ImGui::Text("Thank you for making ");
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::TextColored(SickoCol, "SickoMenu");
+            ImGui::TextColored(SickoCol, "ZetroMenu");
             ImGui::SameLine(0.0f, 0.0f);
             ImGui::Text(" possible!");
         }

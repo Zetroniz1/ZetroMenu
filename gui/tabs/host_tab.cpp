@@ -418,10 +418,10 @@ namespace HostTab {
                 }
 
                 const int32_t currentMaxPlayers = options.GetMaxPlayers();
-                const int32_t minPlayers = 4, maxAllowedPlayers = static_cast<int32_t>(Game::MAX_PLAYERS);
+                const int32_t minPlayers = 0, maxAllowedPlayers = static_cast<int32_t>(Game::MAX_PLAYERS);
                 int32_t newMaxPlayers = std::clamp(currentMaxPlayers, minPlayers, maxAllowedPlayers);
 #define LocalInLobby (((*Game::pAmongUsClient)->fields._.NetworkMode == NetworkModes__Enum::LocalGame) && ((*Game::pAmongUsClient)->fields._.GameState == InnerNetClient_GameStates__Enum::Joined))
-                if ((LocalInLobby || !State.SafeMode) && IsInLobby() && ImGui::InputInt("Max Players", &newMaxPlayers)) {
+                if (IsInLobby() && ImGui::InputInt("Max Players", &newMaxPlayers)) {
                     newMaxPlayers = std::clamp(newMaxPlayers, minPlayers, maxAllowedPlayers);
                     GameOptions().SetInt(app::Int32OptionNames__Enum::MaxPlayers, newMaxPlayers);
                     SyncAllSettings();
@@ -450,7 +450,7 @@ namespace HostTab {
                     State.Save();
 
                 if (State.ModifyStartCountdown && ImGui::InputInt("Time", &State.StartCountdown)) {
-                    State.StartCountdown = std::clamp(State.StartCountdown, 1, !State.SafeMode ? 127 : 5);
+                    State.StartCountdown = std::clamp(State.StartCountdown, 1, !State.SafeMode ? 127 : 99999);
                 }
 
                 if (ToggleButton("Disable Meetings", &State.DisableMeetings))
@@ -500,7 +500,7 @@ namespace HostTab {
                     ImGui::InputInt("sec", &State.AutoStartTimer);
                 }
 
-                /*if (ToggleButton("Auto Start Game (By Player Count)", &State.AutoStartGamePlayers))
+                if (ToggleButton("Auto Start Game (By Player Count)", &State.AutoStartGamePlayers))
                     State.Save();
                 if (State.AutoStartGamePlayers) {
                     ImGui::Text("Start at");
@@ -515,17 +515,17 @@ namespace HostTab {
                 }
 
                 if (ToggleButton("Ignore RPCs", &State.IgnoreRPCs))
-                    State.Save();*/
+                    State.Save();
 
-                    //if (State.DisableKills) ImGui::Text("Note: Cheaters can still bypass this feature!");
+                    if (State.DisableKills) ImGui::Text("Note: Cheaters can still bypass this feature!");
 
-                    /*if (ToggleButton("Disable Specific RPC Call ID", &State.DisableCallId))
+                    if (ToggleButton("Disable Specific RPC Call ID", &State.DisableCallId))
                         State.Save();
                     int callId = State.ToDisableCallId;
                     if (ImGui::InputInt("ID to Disable", &callId)) {
                         State.ToDisableCallId = (uint8_t)callId;
                         State.Save();
-                    }*/
+                    }
 
                 if ((State.mapType == Settings::MapType::Airship) && IsInGame() && AnimatedButton("Switch Moving Platform Side"))
                 {
@@ -620,7 +620,7 @@ namespace HostTab {
                     State.Save();
                 }
 
-                /*if (IsInLobby()) {
+                if (IsInLobby()) {
                     static int banMinutes = 240;
 
                     if (ImGui::Button("Give Disconnect Penalty for Everyone")) {
@@ -631,7 +631,7 @@ namespace HostTab {
                     if (ImGui::InputInt("Penalty Time", &banMinutes, 5, 60)) {
                         banMinutes = std::clamp((int)(banMinutes / 5) * 5, 5, 1380);
                     }
-                }*/
+                }
 
                 int maxPackedRpcs = 10 + GameOptions().GetInt(Int32OptionNames__Enum::MaxPlayers) * 2;
 

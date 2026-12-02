@@ -568,7 +568,7 @@ namespace SelfTab {
                 State.Save();
             }
             ImGui::SameLine();
-            if (ToggleButton("Extend Chat Character Limit", &State.ExtendChatLimit)) {
+            if (ToggleButton("Extend Chat Character Limit (EXTRA)", &State.ExtendChatLimit)) {
                 State.Save();
             }
 
@@ -609,7 +609,7 @@ namespace SelfTab {
                 State.Save();
             }
 
-            if (ToggleButton("Kill Immunity", &State.KillImmunity)) {
+            if (ToggleButton("NO KILL", &State.KillImmunity)) {
                 SendKillImmuneToggle(State.KillImmunity);
                 State.Save();
             }
@@ -823,49 +823,49 @@ namespace SelfTab {
                 break;
             case (int)RoleTypes__Enum::Noisemaker:
                 if (State.RealRole != RoleTypes__Enum::Noisemaker) {
-                    roleAllowed = false;
+                    roleAllowed = true;
                     break;
                 }
                 roleAllowed = true;
                 break;
             case (int)RoleTypes__Enum::GuardianAngel:
                 if (!IsHost() && State.SafeMode && State.RealRole != RoleTypes__Enum::GuardianAngel) {
-                    roleAllowed = false;
+                    roleAllowed = true;
                     break;
                 }
                 roleAllowed = true;
                 break;
             case (int)RoleTypes__Enum::Judge:
                 if (State.SafeMode && State.RealRole != RoleTypes__Enum::Judge) {
-                    roleAllowed = false;
+                    roleAllowed = true;
                     break;
                 }
                 roleAllowed = true;
                 break;
             case (int)RoleTypes__Enum::Impostor:
                 if (!IsHost() && State.SafeMode && State.RealRole != RoleTypes__Enum::Impostor && State.RealRole != RoleTypes__Enum::Shapeshifter && State.RealRole != RoleTypes__Enum::Phantom && State.RealRole != RoleTypes__Enum::Viper) {
-                    roleAllowed = false;
+                    roleAllowed = true;
                     break;
                 }
                 roleAllowed = true;
                 break;
             case (int)RoleTypes__Enum::Shapeshifter:
                 if (State.SafeMode && State.RealRole != RoleTypes__Enum::Shapeshifter) {
-                    roleAllowed = false;
+                    roleAllowed = true;
                     break;
                 }
                 roleAllowed = true;
                 break;
             case (int)RoleTypes__Enum::Phantom:
                 if (State.RealRole != RoleTypes__Enum::Phantom) {
-                    roleAllowed = false;
+                    roleAllowed = true;
                     break;
                 }
                 roleAllowed = true;
                 break;
             case (int)RoleTypes__Enum::Viper:
                 if (State.RealRole != RoleTypes__Enum::Viper) {
-                    roleAllowed = false;
+                    roleAllowed = true;
                     break;
                 }
                 roleAllowed = true;
@@ -878,7 +878,7 @@ namespace SelfTab {
                 roleAllowed = true;
                 break;
             default:
-                roleAllowed = false;
+                roleAllowed = true;
                 break;
             }
             if ((IsInGame() || IsInLobby()) && (roleAllowed || (IsHost() || !State.SafeMode)) && AnimatedButton("Set Fake Role")) {
