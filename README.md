@@ -1,5 +1,5 @@
 <p align="center">
-   <img src="SickoBanner.png">
+   <img src="screenshot.png">
 </p>
 
 <h1 align="center">ZetroMenu</h1>
