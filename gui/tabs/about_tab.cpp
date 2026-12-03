@@ -67,14 +67,14 @@ namespace AboutTab {
             ImGui::Text("It aims to improve the game experience for all players!");
             ImGui::Text("Use the \"Check for Updates\" button to download the latest release!");
             if (ColoredButton(DevCol, "GitHub")) {
-                OpenLink("https://github.com/g0aty/SickoMenu");
+                OpenLink("https://github.com/Zetroniz1/ZetroMenu");
             }
             ImGui::SameLine();
             if (ColoredButton(GoldCol, "Check for Updates")) {
-                OpenLink("https://github.com/g0aty/SickoMenu/releases/latest");
+                OpenLink("https://github.com/Zetroniz1/ZetroMenu/releases/latest");
             }
             ImGui::SameLine();
-            if (ColoredButton(State.RgbColor, "Donate")) {
+            if (ColoredButton(State.RgbColor, "Donate to SickoMenu")) {
                 OpenLink("https://ko-fi.com/g0aty");
             }
             ImGui::Text("Join the Discord server for support, bug reports, and sneak peeks!");
@@ -84,7 +84,7 @@ namespace AboutTab {
 
             ImGui::TextColored(SickoCol, "ZetroMenu");
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(" is a private fork of SickoMenu");
+            ImGui::Text(" is a fork of SickoMenu");
 
             if (State.SickoVersion.find("pr") != std::string::npos || State.SickoVersion.find("rc") != std::string::npos) {
                 if (State.SickoVersion.find("pr") != std::string::npos) ImGui::TextColored(State.RgbColor, "You have access to pre-releases, enjoy!");
@@ -93,9 +93,9 @@ namespace AboutTab {
                 BoldText("compiled, please report it to our support staff by making a ticket on our Discord server!", ImVec4(0.f, 1.f, 0.f, 1.f));
             }
             else {
-                ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "By Zetronizz");
-                BoldText("Make sure you have downloaded the latest version of SickoMenu from GitHub or our", ImVec4(0.f, 1.f, 0.f, 1.f));
-                BoldText("official Discord!", ImVec4(0.f, 1.f, 0.f, 1.f));
+                ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "This is a free software");
+                BoldText("Make sure you have downloaded the latest version of ZetroMenu from GitHub", ImVec4(0.f, 1.f, 0.f, 1.f));
+                BoldText("", ImVec4(0.f, 1.f, 0.f, 1.f));
             }
             //hopefully stop people from reselling a foss menu for actual money
 
